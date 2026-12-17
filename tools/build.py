@@ -1,4 +1,5 @@
-import os, re, html, shutil
+import os, re, html, shutil, hashlib
+VER=hashlib.md5((open('style.css').read()+open('site.js').read()).encode()).hexdigest()[:8]
 OUT='site'; P='ext/phosphor-icons-core-2.1.1/assets/regular'
 EMAIL='prasantirkey96@gmail.com'
 SEARCH='<meta name="claude:search" content="Fourth Adam website: a light, friendly landing page for CashDesk, a cash counter and shift close Android app. Visitors read the features in bento tiles, see phone screenshots and join a free closed test by email.">'
@@ -18,7 +19,7 @@ def head(title, desc, root='', canonical=''):
 <meta name="theme-color" content="#A61E58">
 <link rel="icon" type="image/png" href="{root}img/favicon-64.png"><link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
 <link rel="preload" href="{root}fonts/manrope-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}style.css"></head><body>
+<link rel="stylesheet" href="{root}style.css?v={VER}"></head><body>
 <a class="skip" href="#main">Skip to content</a>'''
 def nav(root='', current=''):
     links=[('CashDesk',f'{root}#cashdesk'),('How to join',f'{root}#join'),('FAQ',f'{root}#faq')]
@@ -33,7 +34,7 @@ def foot(root=''):
     return f'''<footer><div class="wrap foot"><a class="brand" href="{root or './'}"><img src="{root}img/logo.svg" alt="" width="32" height="32"><span class="title-3">Fourth Adam</span></a>
 <nav aria-label="Footer"><a class="body-6" href="{root}privacy/cashdesk.html">CashDesk privacy policy</a><a class="body-6" href="{root}terms.html">Terms</a><a class="body-6" href="mailto:{EMAIL}">Contact</a></nav>
 <p class="caption-2 muted">© 2026 Fourth Adam</p></div></footer>
-<script src="{root}site.js" defer></script></body></html>'''
+<script src="{root}site.js?v={VER}" defer></script></body></html>'''
 os.makedirs(f'{OUT}/privacy',exist_ok=True)
 for f in ('style.css','site.js'): shutil.copy(f,f'{OUT}/{f}')
 tag_words=[('Every',0),('rupee',1),('counted.',0),('Every',0),('shift',1),('closed.',0),('Nothing',0),('leaves',0),('your',0),('phone.',1)]
