@@ -1,24 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="120" fill="#A61E58"/>
-  <!-- shoulders -->
-  <path d="M96 512 C 104 400 176 352 256 352 C 336 352 408 400 416 512 Z" fill="#E6F1FE"/>
-  <!-- collar -->
-  <path d="M216 356 L256 412 L296 356 Z" fill="#A61E58" opacity=".9"/>
-  <!-- neck -->
-  <rect x="226" y="300" width="60" height="64" rx="24" fill="#E9BE96"/>
-  <!-- head -->
-  <circle cx="256" cy="230" r="98" fill="#E9BE96"/>
-  <!-- ears -->
-  <circle cx="160" cy="240" r="20" fill="#E9BE96"/><circle cx="352" cy="240" r="20" fill="#E9BE96"/>
-  <!-- hair -->
-  <path d="M158 222 C 150 150 200 118 262 120 C 330 122 366 160 356 222 C 340 190 318 176 286 172 C 300 188 300 196 296 200 C 262 180 214 176 190 196 C 176 206 166 214 158 222 Z" fill="#1B1E23"/>
-  <!-- eyes -->
-  <circle cx="222" cy="240" r="11" fill="#1B1E23"/><circle cx="290" cy="240" r="11" fill="#1B1E23"/>
-  <!-- cheeks -->
-  <circle cx="204" cy="272" r="13" fill="#F2A1B8" opacity=".7"/><circle cx="308" cy="272" r="13" fill="#F2A1B8" opacity=".7"/>
-  <!-- smile -->
-  <path d="M226 280 Q 256 308 286 280" fill="none" stroke="#1B1E23" stroke-width="10" stroke-linecap="round"/>
-  <!-- badge 4 -->
-  <circle cx="392" cy="402" r="46" fill="#F2B63A" stroke="#A61E58" stroke-width="10"/>
-  <text x="392" y="420" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="54" fill="#1B1E23">4</text>
+  <defs>
+    <clipPath id="t"><rect width="512" height="512" rx="120"/></clipPath>
+  </defs>
+  <g clip-path="url(#t)">
+    <rect width="512" height="512" fill="#A61E58"/>
+    <!-- big 4: long shadow then face -->
+    <g stroke="#7A1140" stroke-width="58" stroke-linecap="round" transform="translate(16 16)"><line x1="410" y1="56" x2="410" y2="480"/><line x1="410" y1="56" x2="150" y2="300"/><line x1="150" y1="300" x2="470" y2="300"/></g><g stroke="#C7417E" stroke-width="58" stroke-linecap="round"><line x1="410" y1="56" x2="410" y2="480"/><line x1="410" y1="56" x2="150" y2="300"/><line x1="150" y1="300" x2="470" y2="300"/></g>
+    <g transform="translate(-34 52) scale(0.9)"><!-- body -->
+    <path d="M84 540 C 92 418 170 372 256 372 C 342 372 420 418 428 540 Z" fill="#E6F1FE"/>
+    <path d="M84 540 C 92 418 170 372 256 372 C 214 380 180 420 170 540 Z" fill="#CFE2F8"/>
+    <!-- collar -->
+    <path d="M214 376 L256 428 L298 376 L282 368 L256 398 L230 368 Z" fill="#FFFFFF"/>
+    <path d="M232 372 L256 404 L280 372 Z" fill="#E9BE96"/>
+    <!-- neck -->
+    <path d="M228 318 h56 v48 q-28 22 -56 0 Z" fill="#D9A57A"/>
+    <!-- ears -->
+    <ellipse cx="166" cy="246" rx="18" ry="24" fill="#E3B086"/><ellipse cx="346" cy="246" rx="18" ry="24" fill="#E3B086"/>
+    <!-- head -->
+    <path d="M256 140 C 318 140 350 184 350 240 C 350 302 310 340 256 340 C 202 340 162 302 162 240 C 162 184 194 140 256 140 Z" fill="#E9BE96"/>
+    <!-- hair -->
+    <path d="M158 236 C 146 160 196 112 262 114 C 330 116 370 160 356 236 C 350 206 336 188 314 180 C 300 196 270 204 226 200 C 200 198 180 206 170 222 Z" fill="#1F1A1C"/>
+    <path d="M226 136 C 260 124 300 128 324 146 C 296 140 262 142 236 152 Z" fill="#4A3B40"/>
+    <!-- brows -->
+    <path d="M204 226 q18 -10 36 -2" stroke="#1F1A1C" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M272 224 q18 -8 36 2" stroke="#1F1A1C" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <!-- eyes -->
+    <ellipse cx="222" cy="252" rx="10" ry="12" fill="#1F1A1C"/><ellipse cx="290" cy="252" rx="10" ry="12" fill="#1F1A1C"/>
+    <circle cx="226" cy="248" r="3.5" fill="#fff"/><circle cx="294" cy="248" r="3.5" fill="#fff"/>
+    <!-- cheeks -->
+    <ellipse cx="200" cy="286" rx="15" ry="10" fill="#E88AA6" opacity=".55"/><ellipse cx="312" cy="286" rx="15" ry="10" fill="#E88AA6" opacity=".55"/>
+    <!-- smile -->
+    <path d="M230 290 Q 256 316 282 290" fill="none" stroke="#7A2E2E" stroke-width="9" stroke-linecap="round"/>
+  </g></g>
 </svg>
