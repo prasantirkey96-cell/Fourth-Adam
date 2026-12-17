@@ -1,4 +1,5 @@
 import os, re, html, shutil, hashlib
+LV=hashlib.md5(open('logo.svg','rb').read()).hexdigest()[:8]
 VER=hashlib.md5((open('style.css').read()+open('site.js').read()).encode()).hexdigest()[:8]
 OUT='site'; P='ext/phosphor-icons-core-2.1.1/assets/regular'
 EMAIL='prasantirkey96@gmail.com'
@@ -14,10 +15,10 @@ def head(title, desc, root='', canonical=''):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>{SEARCH if not root and not canonical else ''}<meta name="description" content="{E(desc)}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
-<meta property="og:image" content="{BASE}img/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{BASE}img/og.png?v={LV}"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{BASE}{canonical}">
 <meta name="theme-color" content="#A61E58">
-<link rel="icon" type="image/png" href="{root}img/favicon-64.png"><link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="{root}img/favicon-64.png?v={LV}"><link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png?v={LV}">
 <link rel="preload" href="{root}fonts/manrope-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}style.css?v={VER}"></head><body>
 <a class="skip" href="#main">Skip to content</a>'''
@@ -26,12 +27,12 @@ def nav(root='', current=''):
     lis=''.join(f'<li><a class="title-4" href="{h}"{" aria-current=\"page\"" if n==current else ""}>{n}</a></li>' for n,h in links)
     pan=''.join(f'<a href="{h}">{n}</a>' for n,h in links)+f'<a href="{JOIN}">Join the test</a>'
     return f'''<header><nav class="nav" aria-label="Main">
-<a class="brand" href="{root or './'}"><img src="{root}img/logo.svg" alt="" width="32" height="32"><span class="title-3">Fourth Adam</span></a>
+<a class="brand" href="{root or './'}"><img src="{root}img/logo.svg?v={LV}" alt="" width="32" height="32"><span class="title-3">Fourth Adam</span></a>
 <ul>{lis}</ul><a class="btn button-sm nav-cta" href="{JOIN}">Join the test</a>
 <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button></nav>
 <div class="panel" id="panel">{pan}</div></header>'''
 def foot(root=''):
-    return f'''<footer><div class="wrap foot"><a class="brand" href="{root or './'}"><img src="{root}img/logo.svg" alt="" width="32" height="32"><span class="title-3">Fourth Adam</span></a>
+    return f'''<footer><div class="wrap foot"><a class="brand" href="{root or './'}"><img src="{root}img/logo.svg?v={LV}" alt="" width="32" height="32"><span class="title-3">Fourth Adam</span></a>
 <nav aria-label="Footer"><a class="body-6" href="{root}privacy/cashdesk.html">CashDesk privacy policy</a><a class="body-6" href="{root}terms.html">Terms</a><a class="body-6" href="mailto:{EMAIL}">Contact</a></nav>
 <p class="caption-2 muted">© 2026 Fourth Adam</p></div></footer>
 <script src="{root}site.js?v={VER}" defer></script></body></html>'''
@@ -124,7 +125,7 @@ t+=f'''<main id="main" class="wrap doc"><h1 class="heading-3">Terms of use</h1><
 open(f'{OUT}/terms.html','w').write(t)
 
 n=head('Page not found · Fourth Adam','This page does not exist.','/Fourth-Adam/')+nav('/Fourth-Adam/')
-n+='''<main id="main" class="wrap doc" style="text-align:center"><img src="/Fourth-Adam/img/logo.svg" alt="" width="120" height="120" style="margin:0 auto 24px;border-radius:28px">
+n+='''<main id="main" class="wrap doc" style="text-align:center"><img src="/Fourth-Adam/img/logo.svg?v={LV}" alt="" width="120" height="120" style="margin:0 auto 24px;border-radius:28px">
 <h1 class="heading-3">This page went missing</h1><p class="title-2 muted" style="margin-top:12px">The link may be old or mistyped.</p>
 <p style="margin-top:32px"><a class="btn lg button-md" href="/Fourth-Adam/">Go to the home page</a></p></main>'''+foot('/Fourth-Adam/')
 open(f'{OUT}/404.html','w').write(n)
