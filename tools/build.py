@@ -3,12 +3,13 @@ LV=hashlib.md5(open('logo.svg','rb').read()).hexdigest()[:8]
 VER=hashlib.md5((open('style.css').read()+open('site.js').read()).encode()).hexdigest()[:8]
 OUT='site'; P='ext/phosphor-icons-core-2.1.1/assets/regular'
 EMAIL='prasantirkey96@gmail.com'
-SEARCH='<meta name="claude:search" content="Fourth Adam website: a light, friendly landing page for CashDesk, a cash counter and shift close Android app. Visitors read the features in bento tiles, see phone screenshots and join a free closed test by email.">'
+SEARCH='<meta name="claude:search" content="Fourth Adam website: a light, friendly landing page for two Android apps in closed testing, CashDesk (cash counter and shift close) and SafarPot (group trip money: plan, pool a trip pot, split bills, settle up by UPI). Visitors read the features, see phone screenshots and join a free closed test by email.">'
 BASE='https://prasantirkey96-cell.github.io/Fourth-Adam/'
 def I(n):
     s=open(f'{P}/{n}.svg').read()
     return re.sub(r'<svg ', '<svg aria-hidden="true" fill="currentColor" ', s, 1)
 E=html.escape
+JOIN_SP=f'mailto:{EMAIL}?subject=SafarPot%20tester&body=Hi%20Fourth%20Adam%2C%0A%0AI%20would%20like%20to%20test%20SafarPot.%0AMy%20Gmail%20for%20Google%20Play%3A%20%0AMy%20phone%3A%20%0ANext%20trip%20(where%20and%20when)%3A%20%0A'
 JOIN=f'mailto:{EMAIL}?subject=CashDesk%20tester&body=Hi%20Fourth%20Adam%2C%0A%0AI%20would%20like%20to%20test%20CashDesk.%0AMy%20Gmail%20for%20Google%20Play%3A%20%0AMy%20phone%3A%20%0AWhere%20I%20handle%20cash%20(shop%2C%20pump%2C%20counter...)%3A%20%0A'
 def head(title, desc, root='', canonical=''):
     return f'''<!DOCTYPE html>
@@ -23,7 +24,7 @@ def head(title, desc, root='', canonical=''):
 <link rel="stylesheet" href="{root}style.css?v={VER}"></head><body>
 <a class="skip" href="#main">Skip to content</a>'''
 def nav(root='', current=''):
-    links=[('CashDesk',f'{root}#cashdesk'),('How to join',f'{root}#join'),('FAQ',f'{root}#faq')]
+    links=[('CashDesk',f'{root}#cashdesk'),('SafarPot',f'{root}#safarpot'),('How to join',f'{root}#join'),('FAQ',f'{root}#faq')]
     lis=''.join(f'<li><a class="title-4" href="{h}"{" aria-current=\"page\"" if n==current else ""}>{n}</a></li>' for n,h in links)
     pan=''.join(f'<a href="{h}">{n}</a>' for n,h in links)+f'<a href="{JOIN}">Join the test</a>'
     return f'''<header><nav class="nav" aria-label="Main">
@@ -33,7 +34,7 @@ def nav(root='', current=''):
 <div class="panel" id="panel">{pan}</div></header>'''
 def foot(root=''):
     return f'''<footer><div class="wrap foot"><a class="brand" href="{root or './'}"><img src="{root}img/logo.svg?v={LV}" alt="" width="32" height="32"><span class="title-3">Fourth Adam</span></a>
-<nav aria-label="Footer"><a class="body-6" href="{root}privacy/cashdesk.html">CashDesk privacy policy</a><a class="body-6" href="{root}terms.html">Terms</a><a class="body-6" href="mailto:{EMAIL}">Contact</a></nav>
+<nav aria-label="Footer"><a class="body-6" href="{root}privacy/cashdesk.html">CashDesk privacy policy</a><a class="body-6" href="{root}privacy/safarpot.html">SafarPot privacy policy</a><a class="body-6" href="{root}terms.html">Terms</a><a class="body-6" href="mailto:{EMAIL}">Contact</a></nav>
 <p class="caption-2 muted">© 2026 Fourth Adam</p></div></footer>
 <script src="{root}site.js?v={VER}" defer></script></body></html>'''
 os.makedirs(f'{OUT}/privacy',exist_ok=True)
@@ -44,9 +45,12 @@ faq=[('Is CashDesk free?','Yes. CashDesk is free to download and has no ads. Pro
 ('Do I need to make an account?','No. There is no sign up and no login. Open the app and start counting.'),
 ('Where is my data kept?','Only on your phone, inside the app. CashDesk has no cloud and does not send your counts anywhere. Phone backup is turned off, so uninstalling the app deletes its records.'),
 ('Does it work without internet?','Yes. Everything works offline, at the counter, in the back office or on the road.'),
-('What does a tester have to do?','Join with your Gmail, install CashDesk from Google Play, and keep it installed for 14 days. Use it whenever you count cash and tell us what felt slow or confusing.'),
-('Why 14 days?','Google Play asks new apps to run a closed test with real people for 14 days before the public launch. Your help gets CashDesk onto Play for everyone.'),
-('Which phones are supported?','Android phones running Android 7.0 or newer. An iPhone version is planned.'),
+('What does a tester have to do?','Join with your Gmail, install the app from Google Play, and keep it installed for 14 days. Use it and tell us what felt slow or confusing.'),
+('Why 14 days?','Google Play asks new apps to run a closed test with real people for 14 days before the public launch. Your help gets our apps onto Play for everyone.'),
+('Which phones are supported?','Android phones running Android 7.0 or newer. iPhone versions are planned.'),
+('Is SafarPot free?','Yes, completely. No ads, no paid plan and no account. You are already paying for the trip.'),
+('Does SafarPot move my money?','No. SafarPot opens your own UPI app (GPay, PhonePe, Paytm or any other) with the amount filled in. You pay there with your PIN. SafarPot never sees your PIN or bank details.'),
+('Can my friends use it too?','In this first version the organiser adds friends by name and keeps the trip on one phone. Friends joining from their own phones with a link comes in a later update.'),
 ('How do I leave the test?','Uninstall the app or use the leave link on the Google Play testing page. No questions asked.')]
 faqh=''.join(f'<details class="rv"><summary class="title-2">{E(q)}{I("plus")}</summary><p class="body-3 muted">{E(a)}</p></details>' for q,a in faq)
 faqld='{"@context":"https://schema.org","@type":"FAQPage","mainEntity":['+','.join('{"@type":"Question","name":%s,"acceptedAnswer":{"@type":"Answer","text":%s}}'%(__import__('json').dumps(q),__import__('json').dumps(a)) for q,a in faq)+']}'
@@ -54,7 +58,7 @@ idx=head('Fourth Adam · CashDesk, the cash counter for India','CashDesk counts 
 idx+=nav(current='')
 idx+=f'''<main id="main">
 <section class="hero"><div class="wrap hero-grid"><div>
-<span class="pill rv"><img src="img/cashdesk-icon.png" alt=""><span class="title-4">Now testing: CashDesk for Android</span></span>
+<span class="pill rv"><img src="img/cashdesk-icon.png" alt=""><span class="title-4">Now testing on Android: CashDesk and SafarPot</span></span>
 <h1 class="heading-1 grad rv">Count your cash<br>drawer in seconds,<br>not minutes</h1>
 <p class="lead title-2 muted rv">CashDesk counts notes, coins and UPI in one total, closes every shift and tells you the exact change to give. Help us test it before it launches on Google Play.</p>
 <div class="cta-row rv"><a class="btn lg button-md" href="{JOIN}">{I("envelope-simple")}Join the free test</a><a class="btn ghost lg button-md" href="#cashdesk">See what it does</a></div>
@@ -79,15 +83,31 @@ idx+=f'''<main id="main">
 <article class="tile wide rv"><div class="ic">{I("wifi-slash")}</div><h3 class="heading-6">Works without internet</h3><p class="body-6 muted">Count at the counter, in the back office or on the road. Every count is saved on the phone and listed in History.</p></article>
 </div></div></section>
 
+
+<section class="sec sp" id="safarpot"><div class="wrap">
+<div class="sp-head rv"><img src="img/safarpot-icon.png" alt="" width="72" height="72"><div><p class="caption-3">New · SafarPot</p><h2 class="heading-2">Trip money for friends</h2>
+<p class="title-2">Plan the trip, pool one pot, split every bill and settle up by UPI. Free, no ads, no account.</p></div></div>
+<div class="sp-grid">
+<div class="sp-shots rv" aria-hidden="true"><img src="img/sp-home.webp" alt="" width="540" height="960" loading="lazy"><img src="img/sp-settle.webp" alt="" width="540" height="960" loading="lazy"></div>
+<div class="sp-cards">
+<article class="sp-card rv"><div class="ic">{I("calendar-dots")}</div><h3 class="heading-6">Plan every day</h3><p class="body-6">Day by day plan with times, places and how you travel, plus a shared to do list.</p></article>
+<article class="sp-card pink rv"><div class="ic">{I("piggy-bank")}</div><h3 class="heading-6">One trip pot</h3><p class="body-6">Everyone pays in before you leave. Big bills come out of the pot, so nobody pays alone.</p></article>
+<article class="sp-card rv"><div class="ic">{I("receipt")}</div><h3 class="heading-6">Split any way</h3><p class="body-6">Equally, by exact amounts or by shares. Rounding is fair to the paisa.</p></article>
+<article class="sp-card green rv"><div class="ic">{I("handshake")}</div><h3 class="heading-6">Settle in the fewest payments</h3><p class="body-6">SafarPot works out who pays whom, then opens your UPI app with the amount filled in.</p></article>
+<article class="sp-card rv"><div class="ic">{I("currency-inr")}</div><h3 class="heading-6">Any currency</h3><p class="body-6">Log bills abroad in 30+ currencies. A converter with saved rates works even offline.</p></article>
+<article class="sp-card rv"><div class="ic">{I("shield-check")}</div><h3 class="heading-6">No double payments</h3><p class="body-6">Pay buttons lock after one tap, repeat payments get a warning and unfinished UPI payments are checked before they count.</p></article>
+</div></div>
+<div class="sp-cta rv"><a class="btn lg button-md" href="{JOIN_SP}">{I("envelope-simple")}Join the SafarPot test</a><a class="body-6" href="privacy/safarpot.html">SafarPot privacy policy</a></div>
+</div></section>
 <section class="tagline"><div class="wrap"><p class="heading-2" aria-label="Every rupee counted. Every shift closed. Nothing leaves your phone.">{tag}</p></div></section>
 
 <section class="sec" id="join"><div class="wrap">
 <div class="sec-head rv"><p class="caption-3">How the test works</p><h2 class="heading-2">Three steps, about two minutes</h2>
 <p class="title-2 muted">Google Play needs real people to try a new app for 14 days before launch. That's where you come in.</p></div>
 <div class="steps">
-<div class="step rv"><div class="n">1</div><h3 class="heading-6">Send us your Gmail</h3><p class="body-3 muted">Tap Join the free test and send the email. We add your Gmail to the tester list.</p></div>
-<div class="step rv"><div class="n">2</div><h3 class="heading-6">Install from Google Play</h3><p class="body-3 muted">We reply with a Play link. Accept the invite and install CashDesk like any other app.</p></div>
-<div class="step rv"><div class="n">3</div><h3 class="heading-6">Use it for 14 days</h3><p class="body-3 muted">Count your cash with it and tell us what to fix. Keep it installed until the test ends.</p></div>
+<div class="step rv"><div class="n">1</div><h3 class="heading-6">Send us your Gmail</h3><p class="body-3 muted">Tap Join the free test under the app you want and send the email. We add your Gmail to the tester list.</p></div>
+<div class="step rv"><div class="n">2</div><h3 class="heading-6">Install from Google Play</h3><p class="body-3 muted">We reply with a Play link. Accept the invite and install the app like any other.</p></div>
+<div class="step rv"><div class="n">3</div><h3 class="heading-6">Use it for 14 days</h3><p class="body-3 muted">Use it for real and tell us what to fix. Keep it installed until the test ends.</p></div>
 </div></div></section>
 
 <section class="sec" id="faq"><div class="wrap"><div class="sec-head rv"><p class="caption-3">Questions</p><h2 class="heading-2">Before you join</h2></div>
@@ -116,10 +136,26 @@ p+=''.join(f'<h2 class="heading-6">{E(t)}</h2><p class="body-3 muted">{E(d)}</p>
 p+=f'<h2 class="heading-6">Contact</h2><p class="body-3 muted">Questions or requests: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div><p class="body-3" style="margin-top:24px"><a href="../">Back to Fourth Adam</a></p></main>'+foot('../')
 open(f'{OUT}/privacy/cashdesk.html','w').write(p)
 
+priv_sp=[('What the app stores',"Your name and UPI ID if you add them, your trips, the names and UPI IDs of friends you add, plans, to do items, expenses, pot payments and settle up payments. All of it is saved only on your phone, in the app's own storage."),
+('What we collect','Nothing. This version of SafarPot has no account, no cloud and no ads. It does not collect analytics, crash reports or any personal data, and we cannot see your trips.'),
+('Internet use','SafarPot goes online only to download currency exchange rates from open.er-api.com (ExchangeRate-API) and, as a backup, api.frankfurter.dev. These requests contain no personal data; like any website, those services can see your IP address. Rates are saved on the phone so the converter works offline.'),
+('UPI payments',"When you tap Pay by UPI, SafarPot opens a UPI app on your phone (such as GPay, PhonePe or Paytm) with the receiver's UPI ID, name and amount filled in. You complete the payment in that app. SafarPot does not process payments, never sees your UPI PIN or bank details, and cannot confirm a payment by itself, so it asks you."),
+('Permissions','SafarPot only asks for internet access, for exchange rates. No camera, microphone, contacts, location or storage access.'),
+('Backups and deletion',"If you have turned on your phone's own Google backup, Android may include SafarPot's data in it; that backup is handled by Google, not by us. You can delete everything at any time by deleting a trip, clearing the app's data or uninstalling the app."),
+('Children','SafarPot is meant for adults planning trips and is not directed at children.'),
+('Changes','A later version will let friends join a trip from their own phones, which needs sign in and cloud sync. This page will be updated, and the app will ask you, before any version that collects data is released.')]
+p=head('SafarPot privacy policy · Fourth Adam','How the SafarPot app by Fourth Adam handles your data.','../','privacy/safarpot.html')+nav('../')
+p+='<main id="main" class="wrap doc"><h1 class="heading-3">SafarPot privacy policy</h1><p class="body-6 muted">Fourth Adam · Last updated 31 December 2026</p><div class="box">'
+p+='<p class="body-3">This policy covers the SafarPot app (package com.fourthadam.safarpot), published on Google Play by the developer Fourth Adam.</p>'
+p+=''.join(f'<h2 class="heading-6">{E(t)}</h2><p class="body-3 muted">{E(d)}</p>' for t,d in priv_sp)
+p+=f'<h2 class="heading-6">Contact</h2><p class="body-3 muted">Questions or requests: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div><p class="body-3" style="margin-top:24px"><a href="../">Back to Fourth Adam</a></p></main>'+foot('../')
+open(f'{OUT}/privacy/safarpot.html','w').write(p)
+
 t=head('Terms of use · Fourth Adam','Terms for using Fourth Adam apps.','','terms.html')+nav()
-t+=f'''<main id="main" class="wrap doc"><h1 class="heading-3">Terms of use</h1><p class="body-6 muted">Fourth Adam · Last updated 17 December 2026</p><div class="box">
+t+=f'''<main id="main" class="wrap doc"><h1 class="heading-3">Terms of use</h1><p class="body-6 muted">Fourth Adam · Last updated 31 December 2026</p><div class="box">
 <h2 class="heading-6">Using our apps</h2><p class="body-3 muted">Fourth Adam apps are tools to help you keep track of your own work. You are responsible for checking the amounts you record and for how you use the results.</p>
-<h2 class="heading-6">Test versions</h2><p class="body-3 muted">Test versions may contain mistakes. Always double check important counts before you rely on them.</p>
+<h2 class="heading-6">Test versions</h2><p class="body-3 muted">Test versions may contain mistakes. Always double check important counts and balances before you rely on them.</p>
+<h2 class="heading-6">Payments</h2><p class="body-3 muted">SafarPot only opens your own UPI app with details filled in. Payments are made and governed by your UPI app and bank, and Fourth Adam is not a party to them.</p>
 <h2 class="heading-6">No warranty</h2><p class="body-3 muted">The apps are provided as they are, without any warranty. To the extent the law allows, Fourth Adam is not liable for losses caused by using them.</p>
 <h2 class="heading-6">Contact</h2><p class="body-3 muted"><a href="mailto:{EMAIL}">{EMAIL}</a></p></div><p class="body-3" style="margin-top:24px"><a href="./">Back to Fourth Adam</a></p></main>'''+foot()
 open(f'{OUT}/terms.html','w').write(t)
@@ -131,5 +167,5 @@ n+='''<main id="main" class="wrap doc" style="text-align:center"><img src="/Four
 open(f'{OUT}/404.html','w').write(n)
 open(f'{OUT}/.nojekyll','w').write('')
 open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
-open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc></url>' for u in ['','privacy/cashdesk.html','terms.html'])+'</urlset>\n')
+open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc></url>' for u in ['','privacy/cashdesk.html','privacy/safarpot.html','terms.html'])+'</urlset>\n')
 print('built')

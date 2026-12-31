@@ -147,3 +147,28 @@ footer{padding:48px 0 64px}
  .tile:hover,.btn:hover{transform:none}
  .panel a{transform:none}
 }
+
+/* SafarPot: its own brutalist look inside the site */
+.sp{background:#EEE2C9;border-top:3px solid #111;border-bottom:3px solid #111;color:#111}
+.sp .caption-3{color:#1B4332}
+.sp-head{display:flex;gap:20px;align-items:center;margin-bottom:40px}
+.sp-head img{width:72px;height:72px;flex:none}
+.sp-head .heading-2{margin:6px 0 10px}
+.sp-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;align-items:start}
+.sp-shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sp-shots img{border:3px solid #111;box-shadow:6px 6px 0 #111}
+.sp-shots img:last-child{margin-top:48px;box-shadow:6px 6px 0 #FF2E88}
+.sp-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sp-card{background:#fff;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.sp-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #111}
+.sp-card .ic{width:40px;height:40px;display:grid;place-items:center;background:#EEE2C9;border:2px solid #111}
+.sp-card .ic svg{width:24px;height:24px}
+.sp-card.pink{background:#FF2E88}.sp-card.pink .ic{background:#fff}
+.sp-card.green{background:#1B4332;color:#EEE2C9}.sp-card.green .ic{background:#EEE2C9;color:#111}
+.sp-cta{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:40px}
+.sp-cta .btn{background:#1B4332;border-radius:0;border:3px solid #111;box-shadow:5px 5px 0 #FF2E88}
+.sp-cta .btn:hover{background:#123024}
+.sp-cta a.body-6{color:#111}
+@media (max-width:900px){.sp-grid{grid-template-columns:1fr}.sp-shots{max-width:420px}}
+@media (max-width:560px){.sp-cards{grid-template-columns:1fr}.sp-head{align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.sp-card:hover{transform:none}}
